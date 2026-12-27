@@ -1,242 +1,193 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import Image from 'next/image';
-import { ArrowDown, ArrowUpRight, Menu, X, MoveUpRight, Code2, Asterisk, ShieldCheck, Factory, TrendingUp } from 'lucide-react';
+import {useEffect,useRef,useState} from 'react';
+import { Menu, X, Plus, MessageCircle, ChevronsDown, Pause, Play, Layers, Check, ChevronLeft, ChevronRight } from 'lucide-react';
+import {practices,phases,people,whatsapp,instagram} from './content';
+import {Processor,Display,Engine} from './Displays';
+import {useJourney} from './useJourney';
+import {stops} from './motion';
+import gripper from './gripper.webp';
+import skyline from './skyline.webp';
+import aisle from './aisle.webp';
+import team from './team.webp';
 
-const services = [
-  { number: '01', title: 'System Development', category: 'Technology & Engineering', description: 'Digital systems, software, applications, and infrastructure designed to support operations and digital transformation.', icon: Code2 },
-  { number: '02', title: 'Branding Development', category: 'Creative & Brand Strategy', description: 'Distinct brand identities, positioning, and communication systems that create a consistent, recognizable presence.', icon: Asterisk },
-  { number: '03', title: 'Cyber Analysis', category: 'Cybersecurity & Intelligence', description: 'Digital environment evaluation, potential risk identification, and recommendations to strengthen security posture.', icon: ShieldCheck },
-  { number: '04', title: 'Factory Consulting', category: 'Industrial & Operations', description: 'Industrial workflow and operational analysis to find opportunities for efficiency, improvement, and digitalization.', icon: Factory },
-  { number: '05', title: 'Business Analysis', category: 'Business & Strategy', description: 'Business requirements, process evaluation, opportunity research, and strategic recommendations for informed decisions.', icon: TrendingUp },
-];
-
-const steps = [
-  ['01', 'Discover', 'Understand your objectives and challenges.'],
-  ['02', 'Analyze', 'Evaluate existing conditions and opportunities.'],
-  ['03', 'Strategize', 'Define the right solution and plan.'],
-  ['04', 'Develop', 'Execute the agreed solution.'],
-  ['05', 'Deliver', 'Test, document, and hand over the results.'],
-  ['06', 'Improve', 'Identify what comes next.'],
-];
-
-function Logo() {
-  return <img className="brand-symbol-image" src="/tc-symbol.svg" width="68" height="44" alt="Teman Canggih TC symbol" />;
+const two=n=>String(n).padStart(2,'0');
+const menu=[['Expertise','expertise',1.48],['Process','approach',8.3],['About','about'],['Team','team']];
+const ids=['expertise','branding','cyber','factory','business'];
+const logo=<img src="/tc-symbol.svg" alt="Teman Canggih" width="72" height="46"/>;
+function Talk({children='Let’s talk',project}){
+  const href=project?whatsapp+'?text='+encodeURIComponent('Hi Teman Canggih, I’d like to discuss '+project+'.'):whatsapp;
+  return <a href={href} target="_blank" rel="noopener noreferrer" className="talk">{children}<span><MessageCircle size={17} strokeWidth={2}/></span></a>;
 }
-
-function HeroMonogram() {
-  return <svg className="hero-monogram" viewBox="174 189 197 126" fill="none" aria-hidden="true">
-    <defs>
-      <linearGradient id="hero-t" x1="180" y1="195" x2="284" y2="275" gradientUnits="userSpaceOnUse"><stop stopColor="#FFFFFF"/><stop offset=".58" stopColor="#EAF4FF"/><stop offset="1" stopColor="#B5D9FF"/></linearGradient>
-      <linearGradient id="hero-c" x1="257" y1="283" x2="365" y2="195" gradientUnits="userSpaceOnUse"><stop stopColor="#144BA8"/><stop offset=".55" stopColor="#2875F1"/><stop offset="1" stopColor="#6AE4FF"/></linearGradient>
-      <linearGradient id="hero-beam" x1="300" y1="190" x2="239" y2="309" gradientUnits="userSpaceOnUse"><stop stopColor="#E6FAFF"/><stop offset=".5" stopColor="#06B6D4"/><stop offset="1" stopColor="#60A5FA" stopOpacity="0"/></linearGradient>
-    </defs>
-    <g className="hero-mark-t"><path d="M291 195H213c-15 0-27 11-33 30l47 1-16 82c18 0 31-9 36-30l10-46 24-24 10-13Z" fill="#031126" transform="translate(0 7)"/><path d="M291 195H213c-15 0-27 11-33 30l47 1-16 82c18 0 31-9 36-30l10-46 24-24 10-13Z" fill="url(#hero-t)"/></g>
-    <g className="hero-mark-c"><path d="M302 195h63l-20 31h-40c-6 0-10 3-12 11l-5 23c-2 11 1 17 8 17h68l-26 31h-43c-25 0-38-17-38-42 0-12 2-22 5-30l40-41Z" fill="#062253" transform="translate(0 7)"/><path d="M302 195h63l-20 31h-40c-6 0-10 3-12 11l-5 23c-2 11 1 17 8 17h68l-26 31h-43c-25 0-38-17-38-42 0-12 2-22 5-30l40-41Z" fill="url(#hero-c)"/></g>
-    <path className="hero-mark-beam" d="M300 190 254 236c-5 22-10 47-17 73" stroke="url(#hero-beam)" strokeWidth="1.4" strokeLinecap="round"/>
-  </svg>;
+function Header({mode,easy,toggle}){
+  const [opened,open]=useState(false);
+  useEffect(()=>{
+    const close=e=>{if(e.key==='Escape')open(false)};
+    window.addEventListener('keydown',close);
+    return ()=>window.removeEventListener('keydown',close);
+  },[]);
+  return <header className={'topbar '+mode+(opened?' opened':'')}>
+    <a className="logo" href="#top" data-step="0" onClick={()=>open(false)}>{logo}</a>
+    <nav aria-label="Main navigation" id="navigation">
+      {menu.map(([title,id,p])=><a key={id} href={'#'+id} data-step={p} onClick={()=>open(false)}>{title}</a>)}
+      <button className="control" onClick={toggle} aria-label={easy?'Enable full motion':'Reduce motion'} title={easy?'Enable full motion':'Reduce motion'}>{easy?<Play size={15}/>:<Pause size={15}/>}<span>{easy?'Enable motion':'Reduce motion'}</span></button>
+    </nav>
+    <div className="actions"><Talk/><button className="hamburger" aria-controls="navigation" aria-expanded={opened} aria-label={opened?'Close menu':'Open menu'} onClick={()=>open(!opened)}>{opened?<X/>:<Menu/>}</button></div>
+  </header>;
 }
-
-function SectionLabel({ children, light = false }) {
-  return <div className={`section-label ${light ? 'label-light' : ''}`}><span className="label-dot"/>{children}</div>;
-}
-
-export default function Home() {
-  const [isLoading, setIsLoading] = useState(true);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activeService, setActiveService] = useState(0);
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    const startedAt = performance.now();
-    const minimumDuration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700;
-    let revealTimeout;
-    let safetyTimeout;
-    let revealed = false;
-
-    const revealPage = () => {
-      if (revealed) return;
-      revealed = true;
-      window.removeEventListener('load', revealPage);
-      window.clearTimeout(safetyTimeout);
-      revealTimeout = window.setTimeout(() => {
-        setIsLoading(false);
-      }, Math.max(0, minimumDuration - (performance.now() - startedAt)));
-    };
-
-    safetyTimeout = window.setTimeout(revealPage, 4000);
-    if (document.readyState === 'complete') revealPage();
-    else window.addEventListener('load', revealPage, { once: true });
-
-    return () => {
-      window.removeEventListener('load', revealPage);
-      window.clearTimeout(revealTimeout);
-      window.clearTimeout(safetyTimeout);
-    };
-  }, []);
-
-  useEffect(() => {
-    const parallaxSections = document.querySelectorAll('[data-parallax-speed]');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let scrollFrame = 0;
-    const updateScroll = () => {
-      scrollFrame = 0;
-      setScrollY(window.scrollY);
-      if (reducedMotion.matches) return;
-
-      const viewportHeight = window.innerHeight;
-      const viewportCenter = viewportHeight / 2;
-      parallaxSections.forEach((section) => {
-        const bounds = section.getBoundingClientRect();
-        if (bounds.bottom < 0 || bounds.top > viewportHeight) return;
-        const speed = Number(section.dataset.parallaxSpeed);
-        const limit = Number(section.dataset.parallaxMax);
-        const distance = viewportCenter - (bounds.top + bounds.height / 2);
-        const offset = Math.max(-limit, Math.min(limit, distance * speed));
-        section.style.setProperty('--parallax-y', `${Math.round(offset)}px`);
-      });
-    };
-    const onScroll = () => {
-      if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateScroll);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('hashchange', onScroll);
-    window.addEventListener('resize', onScroll);
-    reducedMotion.addEventListener('change', onScroll);
-    onScroll();
-    const anchorSync = window.setTimeout(onScroll, 100);
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
-    }, { threshold: .12 });
-    document.querySelectorAll('.reveal, .signature-heading, .signature-art, .signature-story, .services-list, .steps-grid, .footer-main, .footer-bottom').forEach(el => observer.observe(el));
-    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('hashchange', onScroll); window.removeEventListener('resize', onScroll); reducedMotion.removeEventListener('change', onScroll); window.cancelAnimationFrame(scrollFrame); window.clearTimeout(anchorSync); observer.disconnect(); };
-  }, []);
-
-  const closeMenu = () => setMenuOpen(false);
-  const moveHero = (event) => {
-    if (event.pointerType !== 'mouse') return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty('--pointer-x', `${((event.clientX - rect.left) / rect.width - .5) * 24}px`);
-    event.currentTarget.style.setProperty('--pointer-y', `${((event.clientY - rect.top) / rect.height - .5) * 24}px`);
-  };
-  const resetHero = (event) => {
-    event.currentTarget.style.setProperty('--pointer-x', '0px');
-    event.currentTarget.style.setProperty('--pointer-y', '0px');
-  };
-  const moveServiceCard = (event) => {
-    if (event.pointerType !== 'mouse') return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const pointerX = (event.clientX - rect.left) / rect.width;
-    const pointerY = (event.clientY - rect.top) / rect.height;
-    const tiltX = (pointerY - .5) * -6;
-    const tiltY = (pointerX - .5) * 6;
-    event.currentTarget.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
-    event.currentTarget.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
-    event.currentTarget.style.setProperty('--spotlight-x', `${(pointerX * 100).toFixed(1)}%`);
-    event.currentTarget.style.setProperty('--spotlight-y', `${(pointerY * 100).toFixed(1)}%`);
-    event.currentTarget.style.setProperty('--spotlight-opacity', '1');
-  };
-  const resetServiceCard = (event) => {
-    event.currentTarget.style.setProperty('--tilt-x', '0deg');
-    event.currentTarget.style.setProperty('--tilt-y', '0deg');
-    event.currentTarget.style.setProperty('--spotlight-opacity', '0');
-  };
-  const progress = typeof document === 'undefined' ? 0 : scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-  const ActiveServiceIcon = services[activeService].icon;
-
+function Hero(){
   return <>
-    <div className={`loading-screen ${isLoading ? '' : 'loading-screen--hidden'}`} role="status" aria-hidden={!isLoading}>
-      <div className="loading-screen-content">
-        <img src="/tc-symbol.svg" width="112" height="72" alt="" className="loading-screen-logo" />
-        <span className="loading-screen-name">TEMAN CANGGIH</span>
-        <div className="loading-screen-track" aria-hidden="true"><span /></div>
-        <span className="loading-screen-caption">THINK BEYOND. BUILD BETTER.</span>
+    <div className="sky" style={{backgroundImage:'url('+skyline.src+')'}}/>
+    <div className="identity">
+      <h1 className="name" aria-label="Teman Canggih">
+        <svg className="first" viewBox="0 0 520 100" preserveAspectRatio="none" aria-hidden="true"><text x="-2" y="99" textLength="524" lengthAdjust="spacingAndGlyphs">TEMAN</text></svg>
+        <svg className="second" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true"><text x="-1" y="99" textLength="603" lengthAdjust="spacingAndGlyphs">ANGGIH</text></svg>
+        <span className="tag">Think Beyond. Build Better.</span>
+      </h1>
+      <div className="heroFoot">
+        <p>Technology, design & strategy<br/>for businesses and organizations.</p>
+        <a href="#expertise" data-step={stops[0]} className="scroll"><span>Scroll to explore</span><i><ChevronsDown size={19}/></i></a>
       </div>
     </div>
-    <div className="progress" style={{ transform: `scaleX(${progress})` }} />
-    <header className={`site-header ${scrollY > 40 ? 'scrolled' : ''}`}>
-      <a href="#top" className="header-logo" onClick={closeMenu}><Logo /></a>
-      <nav className={`nav-links ${menuOpen ? 'open' : ''}`} aria-label="Main navigation">
-        <a href="#about" onClick={closeMenu}>About</a>
-        <a href="#expertise" onClick={closeMenu}>Expertise</a>
-        <a href="#contact" className="nav-contact" onClick={closeMenu}>Let's talk <ArrowUpRight size={15}/></a>
-      </nav>
-      <button className="menu-toggle" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
-    </header>
-
-    <main id="top">
-      <section className={`hero hero-experience ${isLoading ? '' : 'hero-ready'}`} data-parallax-speed="0.12" data-parallax-max="72" style={{ '--split-left': `${-Math.min(scrollY * .028, 24)}px`, '--split-right': `${Math.min(scrollY * .028, 24)}px` }} onPointerMove={moveHero} onPointerLeave={resetHero}>
-        <div className="hero-art" aria-hidden="true">
-          <div className="hero-art-inner">
-            <div className="hero-art-plane"/>
-            <div className="hero-art-glow"/>
-            <HeroMonogram />
-            <div className="hero-art-caption"><span>HUMAN INSIGHT</span><span className="caption-line"/><span>TECHNICAL PRECISION</span></div>
-          </div>
-        </div>
-        <div className="hero-content container">
-          <div className="hero-copy" style={{ transform: `translateY(${Math.min(scrollY * .08, 38)}px)` }}>
-            <div className="eyebrow hero-eyebrow"><span className="eyebrow-line"/> TEMAN CANGGIH</div>
-            <h1>Think Beyond.<br/><em>Build Better.</em></h1>
-            <p>Human insight meets technical precision.</p>
-            <div className="hero-actions"><a className="button button-primary" href="#expertise">Explore what we do <ArrowUpRight size={18}/></a></div>
-          </div>
-          <a className="hero-bottom" href="#signature">DISCOVER THE TC WAY <ArrowDown size={15}/></a>
-        </div>
-      </section>
-
-      <section id="signature" className="signature-section" aria-labelledby="signature-title" data-parallax-speed="0.07" data-parallax-max="22">
-        <div className="container">
-          <div className="signature-heading">
-            <SectionLabel>BEHIND THE MARK</SectionLabel>
-            <h2 id="signature-title">Two forms.<br/><em>One way forward.</em></h2>
-            <p>The TC symbol reflects how we work: close to people, precise with technology, and stronger when both move together.</p>
-          </div>
-          <div className="signature-layout">
-            <div className="signature-art">
-              <Image className="signature-photo" src="/foto_atas_HD.png" alt="Tim Teman Canggih berkumpul bersama" fill sizes="(max-width: 760px) 100vw, 60vw" />
-            </div>
-            <div className="signature-story">
-              <div className="signature-story-item"><span>01 / THE T</span><h3>Human by nature.</h3><p>The rounded form stands for an approach that listens, understands, and works together.</p></div>
-              <div className="signature-story-item"><span>02 / THE C</span><h3>Precise by design.</h3><p>The sharp form reflects technology, clear thinking, and care in how we build.</p></div>
-              <div className="signature-story-result"><span>WHEN THEY CONNECT</span><strong>Meaningful progress.</strong><ArrowUpRight size={24}/></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="about" className="intro section-pad">
-        <div className="container intro-layout">
-          <div className="reveal"><SectionLabel>01 / WHO WE ARE</SectionLabel><div className="intro-side-note">A different perspective<br/>changes everything.</div></div>
-          <div className="intro-main reveal"><h2>Ideas are everywhere.<br/><span>Meaningful solutions</span><br/>make the difference.</h2><div className="intro-bottom"><p>Every challenge deserves more than an ordinary answer. We bring together technology, creativity, analytical thinking, and strategic perspectives to help businesses and organizations move forward with purpose.</p><a href="#philosophy" className="circle-arrow" aria-label="Explore our philosophy"><ArrowDown size={24}/></a></div></div>
-        </div>
-      </section>
-
-      <section id="expertise" className="expertise section-pad">
-        <div className="container">
-          <div className="section-heading reveal"><div><SectionLabel light>02 / WHAT WE DO</SectionLabel><h2>Built around<br/><em>your challenge.</em></h2></div><p>Five connected practice areas. One shared commitment to solutions that fit your objectives.</p></div>
-          <div className="services-layout">
-            <div className="services-list">{services.map((s, i) => <button key={s.number} className={`service-row ${activeService === i ? 'active' : ''}`} onMouseEnter={() => setActiveService(i)} onFocus={() => setActiveService(i)} onClick={() => setActiveService(i)} aria-label={`View ${s.title}`}><span className="service-number">{s.number}</span><span className="service-title">{s.title}<small>{s.category}</small></span><ArrowUpRight className="service-arrow" size={24}/></button>)}</div>
-            <div className="service-visual reveal" aria-live="polite" onPointerMove={moveServiceCard} onPointerLeave={resetServiceCard}>
-              <div className="service-spotlight" aria-hidden="true"/>
-              <div className="visual-top" key={`top-${activeService}`}><span>TC / CAPABILITY {services[activeService].number}</span><ArrowUpRight size={20} strokeWidth={1.5} aria-hidden="true"/></div>
-              <div className="service-glyph" key={activeService} aria-hidden="true"><ActiveServiceIcon className="service-glyph-icon" strokeWidth={1.25}/></div>
-              <div className="visual-bottom" key={`bottom-${activeService}`}><span>{services[activeService].category}</span><p>{services[activeService].description}</p></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="philosophy" className="philosophy section-pad" data-parallax-speed="0.1" data-parallax-max="65"><div className="container philosophy-inner"><div className="reveal"><SectionLabel light>03 / OUR PHILOSOPHY</SectionLabel><h2>Beyond the<br/><span>expected.</span></h2></div><div className="philosophy-copy reveal"><div className="philosophy-line"><span>THINK BEYOND</span><p>Look past the immediate problem. Understand the bigger picture. Find the possibilities others might miss.</p></div><div className="philosophy-line"><span>BUILD BETTER</span><p>Turn insight into practical solutions designed to create real value and lasting progress.</p></div><p className="philosophy-quote">“Technology is a means to create meaningful progress.”</p></div></div></section>
-
-      <section id="approach" className="approach section-pad"><div className="container"><div className="approach-heading reveal"><div><SectionLabel>04 / HOW WE WORK</SectionLabel><h2>Clarity at every<br/><em>step forward.</em></h2></div><p>Thoughtful work starts with understanding. Our process keeps the right questions, people, and outcomes in focus.</p></div><div className="steps-grid">{steps.map(([num,title,desc]) => <div className="step reveal" key={num}><span className="step-num">{num} / 06</span><div className="step-marker"><span/></div><h3>{title}</h3><p>{desc}</p></div>)}</div></div></section>
-
-      <section id="team" className="team section-pad"><div className="container"><div className="team-head reveal"><div><SectionLabel>05 / THE PEOPLE</SectionLabel><h2>People behind<br/><em>the thinking.</em></h2></div><p>A collaborative team across technology, creativity, security, and business analysis. We bring different strengths to a shared purpose.</p></div><div className="team-list reveal"><div><span>01</span><strong>Muhammad Syafiq</strong><small>CEO & Founder</small></div><div><span>02</span><strong>Nathan Chandra</strong><small>Co-Founder, COO & Project Manager</small></div><div><span>03</span><strong>Rizq S Valeant</strong><small>Chief Technology Officer</small></div></div><div className="team-foot reveal"><span>7–10 ACTIVE MEMBERS</span><p>Additional team profiles and responsibilities are being developed as our organization grows.</p></div></div></section>
-
-      <section id="contact" className="contact section-pad" data-parallax-speed="0.08" data-parallax-max="55"><div className="container contact-inner"><div className="reveal"><SectionLabel light>06 / LET'S COLLABORATE</SectionLabel><h2>Let's build better<br/><em>possibilities</em> together.</h2><p>Have a challenge worth solving? Tell us where you want to go. We’re ready to explore what’s possible with you.</p><a href="https://wa.me/6289508437967" target="_blank" rel="noopener noreferrer" className="button button-light">Start a conversation <ArrowUpRight size={20}/></a></div><div className="contact-bottom"><span>OPEN TO PROJECTS, CONSULTATION & COLLABORATION</span><span>SCROLL TO TOP <a href="#top" aria-label="Back to top"><ArrowUpRight size={18}/></a></span></div></div></section>
-    </main>
-
-    <footer className="footer"><div className="container"><div className="footer-main"><a href="#top"><Logo /></a><div><span>FIND US</span><a href="https://www.instagram.com/temancanggih_id/" target="_blank" rel="noopener noreferrer">Instagram <MoveUpRight size={15}/></a><a href="https://wa.me/6289508437967" target="_blank" rel="noopener noreferrer">WhatsApp <MoveUpRight size={15}/></a></div><div><span>EXPLORE</span><a href="#about">About</a><a href="#expertise">Expertise</a><a href="#approach">Approach</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} TEMAN CANGGIH. ALL RIGHTS RESERVED.</span><span>THINK BEYOND. BUILD BETTER.</span></div></div></footer>
+    <div className="name rig" aria-hidden="true">
+      <div className="machine"><div className="piston"><div/><img src={gripper.src} alt="" fetchPriority="high" draggable="false"/></div></div>
+      <div className="payload"><Processor/></div>
+    </div>
   </>;
+}
+function Backup(){
+  return <div className="backup" aria-hidden="true">
+    {[20.26,37.1,80.53].map(x=><i key={x} style={{'--hub':x+'%'}}/>)}
+  </div>;
+}
+function Services({index,select}){
+  return <section className="services" aria-label="Expertise">
+    <div className="serviceNav">
+      <div className="eyebrow"><b>{two(index+1)}</b> / 05 <span>Expertise</span></div>
+      <div className="picker" aria-label="Select expertise">
+        {practices.map((s,i)=><a key={i} className={index===i?'chosen':''} aria-current={index===i?'step':undefined} href={'#'+ids[i]} aria-label={s.title} data-step={stops[i]}><span>{s.code}</span></a>)}
+      </div>
+    </div>
+    <div className="strip">
+      {practices.map((s,i)=><article key={i} className="practice">
+        <div className="practiceTitle"><div className="eyebrow">{s.area}</div>
+          <h2>{s.title.split(' ')[0]}<br/>{s.title.split(' ')[1]}</h2>
+        </div>
+        <Display index={i}/>
+        <div className="serviceCopy"><p>{s.body}</p><button onClick={()=>select(i*3)} className="textButton">Explore service <Plus size={18}/></button></div>
+      </article>)}
+    </div>
+    <div className="crawl" aria-hidden="true">{[...practices,...practices,...practices].map((s,i)=><span key={i}>{s.title}<i/></span>)}</div>
+  </section>;
+}
+function Assembly({phase,select}){
+  const [slot,focus]=useState(0);
+  const active=practices[Math.floor(slot/3)];
+  return <>
+    <div className="hall" style={{backgroundImage:'url('+aisle.src+')'}}/>
+    <div className="rack" aria-label="Explore the fifteen service modules">
+      {Array.from({length:15},(_,i)=>{const s=practices[Math.floor(i/3)];return <button className={'rackrow'+(slot===i?' hot':'')} key={i} onPointerEnter={()=>focus(i)} onFocus={()=>focus(i)} onClick={()=>select(i)} aria-label={s.title+' — '+s.items[i%3][0]}><span>{two(i+1)}</span></button>})}
+    </div>
+    <div className="process">
+      <div className="processText"><div className="eyebrow">How we work</div><h2>{phases[phase][0]}</h2><p>{phases[phase][1]}</p></div>
+      <div className="meter"><div className="eyebrow">Assembly</div><b className="completion">000</b><em>%</em><div className="rail"><div className="loadbar"/></div>
+        <ol>{phases.map(([name],i)=><li className={i<=phase?'lit':''} key={name}>{i<phase?<Check size={14}/>:two(i+1)} <span>{name}</span></li>)}</ol>
+      </div>
+    </div>
+    <div className="finish">
+      <div className="finishTitle"><div className="eyebrow">Inside TC</div><h2>Pick a<br/> module.</h2><p>Select a server to explore a service.</p></div>
+      <div className="detail"><div className="eyebrow">{active.title} / {two(slot+1)}</div>
+        <h3>{active.items[slot%3][0]}</h3><button className="textButton" onClick={()=>select(slot)}>Open module <Plus size={19}/></button></div>
+    </div>
+  </>;
+}
+function Journey({easy,select,setMode}){
+  const root=useRef(null);
+  const [index,setIndex]=useState(0),[phase,setPhase]=useState(0);
+  useJourney(root,setIndex,setPhase,setMode,easy);
+  return <div ref={root} className="journey" id="top">
+    <div className="stage">
+      <Hero/>
+      <div className="road"/><div className="shadow"/>
+      <Assembly phase={phase} select={select}/>
+      <div className="world"><canvas aria-hidden="true"/><Backup/></div>
+      <Services index={index} select={select}/>
+      <div className="shade"/>
+      <div className="progress"/>
+    </div>
+  </div>;
+}
+function Studio({select}){
+  return <>
+    <Engine/>
+    <section className="about" aria-label="Our philosophy and services">
+      <div className="philosophy" id="philosophy">
+        <div id="signature" className="symbol">{logo}</div>
+        <div><h3>Human by nature.</h3><p>The rounded T reflects how we start a project. We listen to the people who will use the solution every day.</p></div>
+        <div><h3>Precise by design.</h3><p>The sharp C reflects how we build. We test our assumptions, work through the details and improve with feedback.</p></div>
+      </div>
+      <div className="directory" aria-label="All services">
+        {practices.map((s,i)=><button key={i} onClick={()=>select(3*i)}><span>{s.title}</span><small>{s.area}</small><Plus/></button>)}
+      </div>
+      <div className="steps"><h3>How we work</h3>{phases.map(([name,desc],i)=><details key={name}><summary>{two(i+1)} &nbsp; {name}<Plus size={18}/></summary><p>{desc}</p></details>)}</div>
+    </section>
+    <section id="team" className="team">
+      <div className="portrait"><img src={team.src} alt="The Teman Canggih team gathered around a laptop" loading="lazy" width="1080" height="960"/></div>
+      <div><div className="eyebrow">Our team</div><h2>People behind<br/>the thinking.</h2>
+        <div className="people">{people.map(([name,role])=><div key={name}><strong>{name}</strong><span>{role}</span></div>)}</div>
+        <p className="members">7–10 active members</p>
+      </div>
+    </section>
+    <footer id="contact">
+      <div className="eyebrow">Projects, consultation & collaboration</div>
+      <h2>Let’s talk.</h2><Talk>Start a conversation</Talk>
+      <div className="footerbar">
+        <a href="#top" data-step="0" className="logo">{logo}</a>
+        <a href={instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="#top" data-step="0">Back to top</a>
+      </div>
+      <small>© 2026 Teman Canggih. All rights reserved.</small>
+    </footer>
+  </>;
+}
+function ServiceView({slot,select,close}){
+  const ref=useRef(null);
+  const index=Math.floor(slot/3);
+  const service=practices[index], item=service.items[slot%3];
+  useEffect(()=>{
+    const node=ref.current;
+    node.showModal();document.body.classList.add('modalOpen');
+    return ()=>{document.body.classList.remove('modalOpen');node.close()};
+  },[]);
+  return <dialog className="viewer" ref={ref} onCancel={close} aria-labelledby="detail-title">
+    <div className="viewerTop"><div className="eyebrow"><Layers size={18}/> {service.title}</div>
+      <button className="round" aria-label="Close details" onClick={close}><X/></button></div>
+    <div className="viewerMain">
+      <div className="demo" key={slot}><Display index={index}/></div>
+      <div className="notes"><div className="eyebrow">Module {two(slot+1)} / 15</div>
+        <h2 id="detail-title">{item[0]}</h2><p>{item[1]}</p>
+        <div className="items">{service.items.map(([name],i)=><button key={i} aria-pressed={i===slot%3} onClick={()=>select(index*3+i)}>{name}</button>)}</div>
+        <Talk project={item[0]}>Discuss a project</Talk>
+      </div>
+    </div>
+    <div className="viewerFoot">
+      <button onClick={()=>select((slot+14)%15)}><ChevronLeft/> Previous</button>
+      <button onClick={()=>select((slot+1)%15)}>Next module <ChevronRight/></button>
+    </div>
+  </dialog>;
+}
+export default function Home(){
+  const [slot,select]=useState(null),[mode,setMode]=useState('light'),[easy,toggle]=useState(false);
+  useEffect(()=>{toggle(window.matchMedia('(prefers-reduced-motion: reduce)').matches)},[]);
+  return <div className={easy?'site reduced':'site'}>
+    <a className="skip" href="#about">Skip animation</a>
+    <Header mode={mode} easy={easy} toggle={()=>toggle(!easy)}/>
+    <main>
+      <Journey easy={easy} select={select} setMode={setMode}/>
+      <Studio select={select}/>
+    </main>
+    {slot!==null&&<ServiceView slot={slot} select={select} close={()=>select(null)}/>}
+    <div className="opening" aria-hidden="true">{Array.from({length:8},(_,i)=><i key={i} style={{'--i':i}}/>)}<div>{logo}</div></div>
+  </div>;
 }
