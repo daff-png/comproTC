@@ -80,7 +80,7 @@ p{line-height:1.62;letter-spacing:-.018em;font-size:clamp(1rem,1.24vw,1.45rem)}
 .arrows{gap:8px}
 .arrows svg{width:20px;height:20px}
 
-/* The moving highlight follows the service, while the device stays still. */
+/* Keep the service highlight independent from the camera motion. */
 .serviceFocus{
   display:flow-root;transform-origin:0 50%;
   scale:calc(1 - .055 * var(--retreat,0));
@@ -141,15 +141,13 @@ p{line-height:1.62;letter-spacing:-.018em;font-size:clamp(1rem,1.24vw,1.45rem)}
 .tabs strong{font-size:clamp(.86rem,1.12vw,1.3rem);font-weight:500;letter-spacing:-.022em}
 
 
-/* Hinged notebook and the five live product views */
+/* Live product views inside the laptop display */
 .computer{opacity:0;display:grid;place-items:center}
 .computer:before{
   content:'';position:absolute;inset:-14%;pointer-events:none;
   background:radial-gradient(ellipse,#1c6cff66 0%,#0a69ff44 43%,transparent 71%);
   opacity:.52;
 }
-.notebook{width:106%;aspect-ratio:1.55;position:relative;perspective:235vw;container-type:inline-size;font-size:1vw}
-.lid{position:absolute;inset:0 7.7% 9%;padding:1.27% 1.27% 1.66%;border-radius:3.4cqw 3.4cqw .8cqw .8cqw;background:#04070c;box-shadow:0 -1px 0 1px #9ebce8,0 0 0 3px #425578,0 20px 40px #0009;transform-origin:50% 100%;overflow:hidden;backface-visibility:hidden}
 .screen{position:relative;width:100%;height:100%;border-radius:2.1cqw 2.1cqw 0 0;overflow:hidden;background:radial-gradient(ellipse at 70% 80%,#0a1f49 0,transparent 74%),#071429;font-family:var(--mono);color:#eafdff}
 .screen:after{content:'';position:absolute;inset:0;background:linear-gradient(142deg,#92c3ff16,transparent 40%);pointer-events:none}
 .windowbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:15%;padding:0 3cqw;background:linear-gradient(110deg,#102545,#0b1d3c);border-bottom:1px solid #8ac2ff35;font-size:2.88cqw}
@@ -164,19 +162,15 @@ p{line-height:1.62;letter-spacing:-.018em;font-size:clamp(1rem,1.24vw,1.45rem)}
 @keyframes screenIn{from{opacity:.28}}
 .boot{position:absolute;inset:0;background:#061027;display:grid;place-items:center}
 .boot svg{width:24%}
-.keyboard{position:absolute;inset:90% 0 6%;background:linear-gradient(#637287,#dcdeef 60%,#63748a);clip-path:polygon(7.7% 0,92.3% 0,100% 100%,0 100%)}
-.keyboard div{width:80%;background:repeating-linear-gradient(90deg,#142747 0 2.9%,#556276 3% 3.3%);height:45%;margin:auto}
-.base{position:absolute;bottom:3.3%;left:0;width:100%;height:3%;border-radius:0 0 5% 5%/0 0 100% 100%;background:linear-gradient(90deg,#435570,#c4d0e4 2%,#778dac 7%,#adbbce 47%,#8292af 91%,#d5e8fd 98%,#405570);box-shadow:0 8px 18px #0009,inset 0 -4px 5px #0c1f3caa}
-.base:before{content:'';position:absolute;width:15%;height:52%;left:42.5%;top:0;border-radius:0 0 15px 15px;background:linear-gradient(90deg,#3a4f6e,#72849c,#344567)}
-.editor{height:100%;font-size:3.46cqw;letter-spacing:-.03em}
-.code{height:74%;padding:2.8cqw 3cqw;line-height:4.8cqw}
+.editor{height:100%;font-size:3.98cqw;letter-spacing:-.03em}
+.code{height:74%;padding:1.85cqw 3cqw;line-height:5.12cqw}
 .line{display:flex;align-items:center}
 .line span{color:#7389a8;margin-right:3cqw}
 .line code{font:inherit;white-space:nowrap;display:block;animation-duration:8.2s;animation-timing-function:steps(28);animation-iteration-count:infinite}
 .line b{color:#b89aff;font-weight:500}
 .line i{color:#74e7cf;font-style:normal}
 .line em{color:#68c6ff}
-.terminal{border-top:1px solid #46618380;font:2.86cqw/1.55 var(--mono);padding:1.9cqw 3cqw;background:#0003;height:26%}
+.terminal{border-top:1px solid #46618380;font:3.36cqw/1.4 var(--mono);padding:1.15cqw 3cqw;background:#0003;height:26%}
 .terminal span,.result{color:#68e6c7}
 .result{animation:response 8.2s ease infinite}
 .result:after{content:"▍";margin-left:1ch;animation:cursor .82s steps(2) infinite}

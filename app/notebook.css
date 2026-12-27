@@ -1,0 +1,102 @@
+/* The perspective is inside the outer opacity/scale group. Its three nested
+   coordinate systems (camera, chassis and hinge) must not be flattened. */
+.notebook{width:83%;height:100%;position:relative;container-type:inline-size}
+.camera{position:absolute;inset:0;perspective:260cqw}
+.machine,.lid{position:absolute;width:100%;transform-style:preserve-3d}
+.machine{top:50%;height:0;transform-origin:50% 0}
+.lid{bottom:.55cqw;height:61cqw;transform-origin:50% 100%;transform:rotateX(10deg)}
+.bezel,.shellBack,.rim,.deck,.nose,.edge,.deckShade{position:absolute}
+.bezel,.shellBack{
+  inset:0;border-radius:3.05cqw 3.05cqw 1.28cqw 1.28cqw;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.bezel{
+  background:#040810;padding:2.32cqw 1.97cqw 3.28cqw;
+  box-shadow:inset 0 0 0 .28cqw #deeaff,inset 0 0 0 .5cqw #506077;
+}
+.bezel:after{
+  content:'';position:absolute;inset:.21cqw;border-radius:inherit;pointer-events:none;
+  box-shadow:inset .22cqw .2cqw .16cqw #c2eeff80,inset -.12cqw -.33cqw .2cqw #19395b;
+}
+.webcam{
+  position:absolute;top:.79cqw;left:49.54%;width:.92cqw;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 60% 30%,#95caff,#1e4279 24%,#111c30 60%);
+  box-shadow:0 0 0 .12cqw #314568,1.7cqw 0 0 -.25cqw #55e9be;
+}
+.chin{position:absolute;inset:auto 0 .46cqw;display:grid;place-items:center}
+.chin svg{width:3.25cqw;color:#c8dbf8;--accent:#86baff}
+.glass{
+  position:absolute;inset:-1% -80%;pointer-events:none;
+  background:linear-gradient(114deg,transparent 35%,#c6e7ff12 47%,#b6ddff1e 51%,#cfeeff06 51.3%,transparent 60%);
+}
+.shellBack{
+  transform:translateZ(-1.55cqw) rotateX(180deg);
+  border-radius:1.28cqw 1.28cqw 3.05cqw 3.05cqw;
+  display:grid;place-items:center;
+  background:linear-gradient(126deg,#576b80,#c6d7ea 33%,#8b9eb4 60%,#4a6684);
+  box-shadow:inset 0 0 0 .26cqw #def1ff,inset 0 0 1cqw #0d1f428a;
+}
+.shellBack svg{width:22%;color:#18314f;--accent:#1357b2}
+.rim{top:2.7cqw;bottom:.9cqw;width:1.55cqw;transform-origin:0 0;transform:rotateY(90deg);background:linear-gradient(#b9e4ff,#74879f 30%,#bbd0e6 66%,#317fee)}
+.rimRight{left:100%}
+.rimTop{top:0;left:2.6cqw;width:94.8%;height:1.55cqw;transform:rotateX(-90deg);background:linear-gradient(90deg,#749cc9,#fff 36%,#8395aa 67%,#f0fcff)}
+.lid:before{
+  content:'';position:absolute;inset:.035cqw;border-radius:3cqw 3cqw 1.26cqw 1.26cqw;
+  transform:translateZ(-.76cqw);background:linear-gradient(130deg,#e5f4ff,#587b99);
+}
+
+/* The horizontal deck turns into the Z axis. Its edge faces meet at z=61. */
+.deck,.deckShade{
+  inset:0 0 auto;height:61cqw;transform-origin:50% 0;transform:rotateX(90deg);
+}
+.deckShade{
+  transform:translateY(5.4cqw) rotateX(90deg) scale(1.28,1.48) translateY(-14%);
+  background:radial-gradient(ellipse at 50% 53%,#000c 0%,#0105138f 48%,#0153ed2e 60%,transparent 73%);
+}
+.deck{
+  border-radius:1cqw 1cqw 2cqw 2cqw;
+  background:linear-gradient(180deg,#152238dd,#092d5655 7%,transparent 35%),
+    linear-gradient(115deg,#5d7394,#c1d6e9 32%,#8495ac 66%,#657f9a 87%,#c6eaff);
+  box-shadow:inset 0 0 0 .28cqw #e5f6ff,inset 0 .9cqw 2cqw #192c45;
+}
+.keybed{width:100%;height:100%;font-family:Arial,sans-serif}
+.hinge{
+  position:absolute;top:.1cqw;left:9%;width:82%;height:2.8cqw;border-radius:1cqw;
+  background:linear-gradient(#040a18,#283949 48%,#070e1c 90%);
+  box-shadow:0 .45cqw .6cqw #040e21c9;
+}
+.barrel{
+  position:absolute;left:4%;width:92%;top:-1.17cqw;height:1.8cqw;
+  border-radius:.7cqw;transform:translateZ(.25cqw);
+  background:linear-gradient(#101c29,#385676 30%,#0c1724 64%,#060c16);
+}
+.nose{
+  transform:translateZ(60.95cqw);width:99.5%;left:.25%;top:-.18cqw;height:3.17cqw;
+  border-radius:.2cqw .2cqw 1.55cqw 1.55cqw;
+  background:linear-gradient(180deg,#e8f7ff 0%,transparent 16%,#030c2533 55%,#091630a1 82%,#2281e199 99%),
+    linear-gradient(90deg,#5d7697,#e1f4ff 3%,#96aabd 16%,#ceedff 34%,#8099b4 65%,#748da6 91%,#c6e2fe 98%,#28446c);
+  box-shadow:0 -.12cqw .14cqw #d6e8fc,0 .4cqw .55cqw #08204a91;
+}
+.nose span{
+  display:block;width:16%;height:49%;margin:auto;
+  border-radius:0 0 1cqw 1cqw;
+  background:linear-gradient(175deg,#101d33 12%,#495f75 60%,#a6c0df);
+  box-shadow:0 .15cqw .12cqw #e3eefd;
+}
+.edge{
+  width:60.96cqw;top:-.16cqw;height:3.12cqw;transform-origin:left top;transform:rotateY(-90deg);
+  background:linear-gradient(180deg,#d2f2ff 0%,#7d9bc1 13%,#3c4c6a 68%,#102849 92%,#4080e1);
+  border-radius:.6cqw .8cqw 1.4cqw 1cqw;display:flex;gap:2cqw;padding:0 5cqw;align-items:center;
+}
+.edgeLeft{left:.12cqw}
+.edgeRight{left:99.88%}
+.edge i{width:3.8cqw;height:1.22cqw;border-radius:.61cqw;background:#050c1a;box-shadow:0 .13cqw .12cqw #dae7fb}
+.edgeLeft i:last-child{width:1.33cqw}
+.edgeRight i:first-child{width:5.3cqw;border-radius:.2cqw}
+@media (max-width:800px) and (orientation:portrait), (max-aspect-ratio:4/5){
+  .notebook{width:min(90%,34dvh)}
+}
+@media(max-height:620px) and (orientation:portrait){
+  .notebook{width:min(90%,31.8dvh);top:-1.3dvh}
+}
+@media(max-height:640px) and (orientation:landscape){.notebook{width:min(84%,61vh)}}

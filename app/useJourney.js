@@ -1,5 +1,14 @@
 import {useEffect} from 'react';
-import {clamp,ease,end,indexAt,departure} from './motion';
+import {clamp,ease,end,indexAt,departure,stop,interval} from './motion';
+
+// Camera poses at each service stop, in degrees. The rig turns around the
+// center of the keyboard and the display pivots around its own hinge.
+const poses=[[-23,15],[24,18],[-18,14],[26,17],[-22,16]];
+function poseAt(p){
+  const from=Math.min(poses.length-2, Math.max(0,Math.floor((p-stop(0))/interval)));
+  const t=ease(stop(from),stop(from+1),p);
+  return poses[from].map((value,i)=>value+(poses[from+1][i]-value)*t);
+}
 
 export function useJourney(root, setIndex, reduced){
   useEffect(()=>{
@@ -7,12 +16,22 @@ export function useJourney(root, setIndex, reduced){
     const get=s=>host.querySelector(s);
     const stage=get('.stage'), hero=get('.hero'), story=get('.expertise');
     const emblem=get('.emblem'), laptop=get('.computer'), screen=get('.lid');
+    const machine=get('.machine'), glass=get('.glass');
     const turn=get('.turn'), boot=get('.boot'), full=get('.still'), canvas=get('canvas');
     const about=document.querySelector('#about'), mast=document.querySelector('header');
     const trail=document.querySelector('.progress');
     let w=0,h=0,range=1,small=false,raf=0,oldIndex=-1,shown=false,visible=true,dead=false;
     let flow,px=0,py=0,targetX=0,targetY=0,p=0,lastPaint=-1000;
     let retreat=0,releaseTimer=0;
+    let yaw=0,pitch=0,open=0;
+    function aim(t){
+      const drift=reduced?0:Math.sin(.82*t)*2.4+px*9;
+      const turn=yaw+drift*open;
+      const elevation=pitch+(reduced?0:open*(py*4+Math.cos(.7*t)*.72));
+      const rise=3+19*open;
+      machine.style.transform='translateY('+rise+'cqw) rotateZ('+(turn*.052)+'deg) rotateX('+(-elevation)+'deg) rotateY('+turn+'deg) translateZ(-30cqw)';
+      glass.style.transform='translateX('+(turn*1.14)+'%)';
+    }
     function setRetreat(value){
       if(retreat===value)return;
       retreat=value;
@@ -29,7 +48,12 @@ export function useJourney(root, setIndex, reduced){
       const previous=p;
       p=clamp(y/range)*end;
       const progress=reduced?(p>.58?1:0):p;
-      const intro=ease(.31,.98,progress);
+      open=ease(.42,1,progress);
+      const [azimuth,elevation]=poseAt(progress);
+      const orbit=ease(.33,1.12,progress);
+      yaw=-44*(1-orbit)+azimuth*orbit;
+      pitch=32*(1-orbit)+elevation*orbit;
+      if(progress>.30)aim(performance.now()*.001);
       const active=indexAt(p);
       const aboutPos=about.getBoundingClientRect();
       mast.toggleAttribute('data-solid',y>h*.1);
@@ -54,8 +78,7 @@ export function useJourney(root, setIndex, reduced){
         hero.inert=shown;story.inert=!shown;
         host.classList.toggle('running',shown);
       }
-      if(progress>1.06&&host.dataset.entered==='yes')return;
-      host.dataset.entered=progress>1.06?'yes':'no';
+      if(progress>1.1&&previous>1.1)return;
       const frame=Math.round(ease(.02,.78,progress)*29);
       turn.style.backgroundPosition=(frame%6*20)+'% '+(Math.floor(frame/6)*25)+'%';
       full.style.opacity=frame===0?1:0;
@@ -63,10 +86,10 @@ export function useJourney(root, setIndex, reduced){
       const process=ease(.15,.8,progress);
       emblem.style.transform='translate3d(0,'+(process*6)+'%,0) scale('+(1-process*.55)+')';
       emblem.style.opacity=1-ease(.37,.63,progress);
-      laptop.style.opacity=ease(.31,.59,progress);
-      laptop.style.transform='translateY('+((1-intro)*14)+'%) scale('+(.86+.14*intro)+')';
-      screen.style.transform='rotateX('+(-86*(1-intro))+'deg)';
-      boot.style.opacity=1-ease(.72,1.03,progress);
+      laptop.style.opacity=ease(.33,.55,progress);
+      laptop.style.transform='scale('+(.71+.29*ease(.46,1.1,progress))+')';
+      screen.style.transform='rotateX('+(-89+100*open)+'deg)';
+      boot.style.opacity=1-ease(.71,1,progress);
       if(reduced)flow?.draw(0,0,0,0);
     }
     function pointer(e){
@@ -79,13 +102,14 @@ export function useJourney(root, setIndex, reduced){
       if(now-lastPaint>=(small?32:25)){
         px+=(targetX-px)*.1;py+=(targetY-py)*.1;
         flow?.draw(now*.001,p,px,py);
-        emblem.style.translate=px*19+'px '+py*14+'px';
+        if(p<.64)emblem.style.translate=px*19+'px '+py*14+'px';
+        if(p>.33)aim(now*.001);
         lastPaint=now;
       }
       raf=requestAnimationFrame(animate);
     }
     function update(){
-      if(!raf&&!reduced&&visible&&!document.hidden&&flow)raf=requestAnimationFrame(animate);
+      if(!raf&&!reduced&&visible&&!document.hidden)raf=requestAnimationFrame(animate);
     }
     function onScroll(){
       if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;position()});
@@ -102,7 +126,7 @@ export function useJourney(root, setIndex, reduced){
     window.addEventListener('scroll',onScroll,{passive:true});
     window.addEventListener('pointermove',pointer,{passive:true});
     document.addEventListener('visibilitychange',update);
-    resize();
+    resize();update();
     import('./transport').then(({dataStream})=>{
       if(dead)return;
       flow=dataStream(canvas);

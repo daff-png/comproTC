@@ -1,3 +1,4 @@
+import NotebookShell from './Notebook';
 import {CodeXml, Activity, PenTool, Workflow, ChartNoAxesCombined} from 'lucide-react';
 import {practices} from './content';
 
@@ -96,16 +97,12 @@ const icons=[CodeXml,Activity,PenTool,Workflow,ChartNoAxesCombined];
 
 export function Notebook({index}){
   const Scene=scenes[index],Icon=icons[index];
-  return <div className="notebook" aria-hidden="true">
-    <div className="lid">
-      <div className="screen">
-        <div className="windowbar"><Mark className="windowMark"/><div><Icon/>{practices[index].file}</div><span><i/><i/><i/></span></div>
-        <div className="workspace" key={index}><Scene/></div>
-        <div className="boot"><Mark/></div>
-      </div>
+  return <NotebookShell logo={<Mark/>}>
+    <div className="screen">
+      <div className="windowbar"><Mark className="windowMark"/><div><Icon/>{practices[index].file}</div><span><i/><i/><i/></span></div>
+      <div className="workspace" key={index}><Scene/></div>
+      <div className="boot"><Mark/></div>
+      <div className="glass"/>
     </div>
-    <div className="keyboard"><div/></div>
-    <div className="base"/>
-  </div>
+  </NotebookShell>
 }
-
