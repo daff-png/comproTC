@@ -54,7 +54,7 @@ canvas{width:100%;height:100%;z-index:-1;mask-image:linear-gradient(95deg,transp
 .eyebrow{color:#9fcaff;gap:.92em;font-weight:500}
 .slashes{display:block;width:1.5em;height:.95em;background:repeating-linear-gradient(90deg,#438ffc 0 21%,transparent 21% 37%);transform:skewX(-29deg);margin-left:3px}
 h1,h2{font-weight:600;line-height:1.03;letter-spacing:-.077em}
-h1{font-size:min(6.6vw,13vh,127px);margin:.29em 0 .3em}
+.motto{display:block;font-size:min(6.6vw,13vh,127px);margin:.29em 0 .3em}
 h1 em{padding-right:.09em;color:#498eff;background:linear-gradient(100deg,#317afc 5%,#559bff 58%,#80d7ff);background-clip:text;-webkit-text-fill-color:transparent}
 p{line-height:1.62;letter-spacing:-.018em;font-size:clamp(1rem,1.24vw,1.45rem)}
 .hero p{max-width:min(94%,42ch);color:#bacbe6}
@@ -292,7 +292,7 @@ footer small{display:block;padding-bottom:2.5rem;color:#daedff}
  .art{left:50%;top:29.5%;width:min(90%,42dvh)}
  .computer{width:114%;left:-7%;scale:.92}
  .hero,.expertise{width:100%;top:52%;translate:0 0}
- h1{font-size:min(11.45vw,6.5dvh);margin:.27em 0 .36em}
+ .motto{font-size:min(11.45vw,6.5dvh);margin:.27em 0 .36em}
  .eyebrow,.number{font-size:clamp(.68rem,2.8vw,.9rem);letter-spacing:.07em}
  .hero p{max-width:100%;font-size:clamp(.94rem,1.97dvh,1.25rem);line-height:1.52}
  .primary{margin-top:1.55em;gap:1.4em;padding:.96em 1.34em}
@@ -341,7 +341,7 @@ footer small{display:block;padding-bottom:2.5rem;color:#daedff}
  :root{--nav:56px;--inset:4vw}
  .hero,.expertise{top:51%}
  .hero p{font-size:clamp(.8rem,1.65vw,.96rem);line-height:1.35}
- h1{font-size:min(6vw,11vh);margin:.19em 0}
+ .motto{font-size:min(6vw,11vh);margin:.19em 0}
  .description h2{font-size:min(5vw,9vh);margin:.2em 0}
  .scope{font-size:clamp(.78rem,1.75vw,1rem);gap:1.1vh}
  .eyebrow,.number{font-size:.66rem}
@@ -372,3 +372,15 @@ html:has(.reduced){scroll-behavior:auto}
 .reduced .intro,.reduced .turn{display:none}
 .reduced .trend,.reduced .trace,.reduced .flowLine{stroke-dashoffset:0}
 
+
+/* Keep the service catalogue usable without the scroll controller. */
+@media (scripting:none){
+ .intro,.art,.heroBottom,.pager,.serviceLink,.tabs,.toggle,.anchor,.stage canvas{display:none}
+ .story,.stage{height:auto;position:relative}
+ .stageInner{padding:calc(var(--nav) + 3rem) 0 4rem}
+ .hero,.expertise{position:static;width:100%;translate:none;opacity:1;visibility:visible;transform:none}
+ .description[hidden]{display:block}
+ .description{margin-top:3rem}
+ .description h2{font-size:clamp(2rem,5vw,4rem)}
+ .hero .primary{display:none}
+}
