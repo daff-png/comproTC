@@ -1,26 +1,52 @@
-// The five practices correspond to Teman Canggih's company profile.
+import {
+  MonitorSmartphone, Cable, Server, UserRoundCheck, ScanSearch, ShieldCheck,
+  Waypoints, Palette, PanelsTopLeft, Workflow, Factory, Route,
+  ClipboardList, ChartSpline, SearchCheck,
+} from 'lucide-react';
+
+// Each scope item describes work included in this practice.
 export const whatsapp = 'https://wa.me/6289508437967';
 export const instagram = 'https://www.instagram.com/temancanggih_id/';
 export const practices = [
   {
     id:'expertise', title:'System Development', label:'Software', file:'orders.ts',
-    body:'We build web and mobile apps, connect software through APIs and help you choose the right IT infrastructure.',
+    scope:[
+      [MonitorSmartphone, 'Web & mobile app development'],
+      [Cable, 'API integration'],
+      [Server, 'IT infrastructure planning'],
+    ],
   },
   {
     id:'cyber', title:'Cyber Analysis', label:'Security', file:'Network map',
-    body:'We map who can access your systems, review security risks and show your team what to protect first.',
+    scope:[
+      [UserRoundCheck, 'User access reviews'],
+      [ScanSearch, 'Security risk assessments'],
+      [ShieldCheck, 'Security recommendations'],
+    ],
   },
   {
     id:'branding', title:'Branding Development', label:'Branding', file:'TC identity',
-    body:'We turn your brand strategy into a visual identity, from the logo and typography to the interface your customers use.',
+    scope:[
+      [Waypoints, 'Brand strategy & positioning'],
+      [Palette, 'Logo design & typography'],
+      [PanelsTopLeft, 'Digital interface design'],
+    ],
   },
   {
     id:'factory', title:'Factory Consulting', label:'Operations', file:'Production flow',
-    body:'We trace how orders move through your factory and identify where digital tracking can replace manual updates.',
+    scope:[
+      [Workflow, 'Production workflow mapping'],
+      [Factory, 'Process efficiency reviews'],
+      [Route, 'Digital order tracking plans'],
+    ],
   },
   {
     id:'business', title:'Business Analysis', label:'Insights', file:'Sales overview',
-    body:'We connect business requirements with operational data and market research to guide your next decision.',
+    scope:[
+      [ClipboardList, 'Business requirements analysis'],
+      [ChartSpline, 'Operational data analysis'],
+      [SearchCheck, 'Market opportunity research'],
+    ],
   },
 ];
 export const people = [

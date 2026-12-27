@@ -7,28 +7,16 @@ export function useJourney(root, setIndex, reduced){
     const get=s=>host.querySelector(s);
     const stage=get('.stage'), hero=get('.hero'), story=get('.expertise');
     const emblem=get('.emblem'), laptop=get('.computer'), screen=get('.lid');
-    const notebook=get('.notebook');
     const turn=get('.turn'), boot=get('.boot'), full=get('.still'), canvas=get('canvas');
     const about=document.querySelector('#about'), mast=document.querySelector('header');
     const trail=document.querySelector('.progress');
     let w=0,h=0,range=1,small=false,raf=0,oldIndex=-1,shown=false,visible=true,dead=false;
     let flow,px=0,py=0,targetX=0,targetY=0,p=0,lastPaint=-1000;
-    let retreat=0,releaseTimer=0,arrival;
+    let retreat=0,releaseTimer=0;
     function setRetreat(value){
       if(retreat===value)return;
       retreat=value;
-      // Limit inherited style changes to the two parts that move.
-      for(const el of [story,laptop])el.style.setProperty('--retreat',value.toFixed(3));
-    }
-    function bringForward(){
-      if(reduced||!notebook.animate)return;
-      arrival?.cancel();
-      // A separate transform keeps the laptop hinge on its original scroll track.
-      arrival=notebook.animate([
-        {transform:'perspective(1000px) translateZ(-84px) translateY(2%)',easing:'cubic-bezier(.17,.74,.28,1)'},
-        {transform:'perspective(1000px) translateZ(16px) translateY(-.6%)',offset:.66,easing:'ease-in-out'},
-        {transform:'perspective(1000px) translateZ(0) translateY(0)'}
-      ],{duration:620});
+      story.style.setProperty('--retreat',value.toFixed(3));
     }
     function resize(){
       w=stage.clientWidth;h=stage.clientHeight;range=Math.max(1,host.offsetHeight-h);
@@ -57,7 +45,6 @@ export function useJourney(root, setIndex, reduced){
         clearTimeout(releaseTimer);
         // Never leave a title dimmed if scrolling stops just before a change.
         if(amount>0)releaseTimer=setTimeout(()=>setRetreat(0),150);
-        if(oldIndex!==active||(p>=.89&&previous<.89))bringForward();
       }
       if(oldIndex!==active){
         oldIndex=active;setIndex(active);
@@ -125,7 +112,7 @@ export function useJourney(root, setIndex, reduced){
     }).catch(()=>{canvas.style.visibility='hidden'});
     return ()=>{
       dead=true;sizes.disconnect();view.disconnect();
-      clearTimeout(releaseTimer);arrival?.cancel();setRetreat(0);
+      clearTimeout(releaseTimer);setRetreat(0);
       cancelAnimationFrame(raf);cancelAnimationFrame(scrollFrame);
       window.removeEventListener('scroll',onScroll);window.removeEventListener('pointermove',pointer);
       document.removeEventListener('visibilitychange',update);

@@ -65,7 +65,7 @@ function Story({reduced,toggle}){
         </div>
         <div className="expertise" role="region" aria-label="Services">
           <div className="pager">
-            <div className="eyebrow"><span className="slashes" aria-hidden="true"/>Services <span className="number"><b key={practice.id}>{pad(index+1)}</b> <span>/ {pad(practices.length)}</span></span></div>
+            <div className="eyebrow"><span className="slashes" aria-hidden="true"/>Service scope <span className="number"><b key={practice.id}>{pad(index+1)}</b> <span>/ {pad(practices.length)}</span></span></div>
             <div className="arrows">
               <a href={'#'+prev.id} aria-label={'Previous service, '+prev.title}><ArrowLeft/></a>
               <a href={'#'+next.id} aria-label={'Next service, '+next.title}><ArrowRight/></a>
@@ -73,8 +73,12 @@ function Story({reduced,toggle}){
           </div>
           <div className="serviceFocus" aria-live="polite" aria-atomic="true">
             <div className="description" key={practice.id}>
-              <h2>{first}<br/><em>{second}</em></h2>
-              <p>{practice.body}</p>
+              <h2><mark>{first}</mark><br/>{second}</h2>
+              <ul className="scope" aria-label={practice.title+' scope'}>
+                {practice.scope.map(([Icon,item],i)=>(
+                  <li key={item} style={{'--order':i}}><Icon aria-hidden="true"/>{item}</li>
+                ))}
+              </ul>
             </div>
           </div>
           <a className="serviceLink" href={whatsapp+'?text='+encodeURIComponent('Hi Teman Canggih, I’d like to discuss '+practice.title+'.')} target="_blank" rel="noopener noreferrer">Discuss this service <ArrowUpRight/></a>
