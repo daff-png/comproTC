@@ -72,19 +72,42 @@ p{line-height:1.62;letter-spacing:-.018em;font-size:clamp(1rem,1.24vw,1.45rem)}
 .running .heroBottom,.story:not(.running) .tabs{visibility:hidden;opacity:0}
 .pager{gap:3.1vw}
 .number{white-space:nowrap;letter-spacing:.02em;color:white;margin-left:.5em}
+.number b{display:inline-block;color:#79d5ff;font-weight:600;font-size:1.2em;line-height:1;text-shadow:0 0 16px #35b6ff77}
+.running .number b{animation:countIn .45s cubic-bezier(.19,.8,.26,1) both}
+@keyframes countIn{from{transform:translateY(5px) scale(.86);opacity:.46}}
 .number span{color:#8b9fc1}
 .arrows{gap:8px}
 .arrows svg{width:20px;height:20px}
-.description{animation:rewind .45s cubic-bezier(.16,.69,.3,1) both}
-.description h2{font-size:min(5.77vw,10.3vh,112px);margin:.32em 0}
-@keyframes rewind{from{transform:translateY(14px);opacity:.24}}
+.serviceFocus,.notebook{
+  scale:calc(1 - .07 * var(--retreat,0));
+  opacity:calc(1 - .27 * var(--retreat,0));
+  transition:scale .14s ease-out,opacity .14s ease-out;
+}
+.serviceFocus{transform-origin:0 50%;display:flow-root}
+.description h2{font-size:min(5.77vw,10.3vh,112px);margin:.32em 0;transform-origin:0 50%}
+.running .description h2{animation:focusTitle .64s both}
+.running .description p{animation:focusText .48s cubic-bezier(.17,.8,.24,1) both}
+@keyframes focusTitle{
+  0%{transform:perspective(900px) translateZ(-102px) translateY(.1em);opacity:.54;animation-timing-function:cubic-bezier(.18,.77,.27,1)}
+  64%{transform:perspective(900px) translateZ(47px) translateY(-.02em);opacity:1;text-shadow:0 0 .47em #438bff55;animation-timing-function:ease-in-out}
+  100%{transform:perspective(900px) translateZ(22px);text-shadow:none}
+}
+@keyframes focusText{from{transform:translateY(8px);opacity:.6}}
 .serviceLink{gap:.7em;margin-top:1.65em;padding:.4em 0;border-bottom:1px solid #5982b8}
 .serviceLink svg{color:#7ec9ff}
-.tabs{gap:2.35vw}
-.tabs a{flex:1;display:flex;align-items:center;gap:1.15em;position:relative;padding:18px 0 5px;color:#8da2c6}
-.tabs a:before,.tabs a:after{content:'';height:2px;width:100%;position:absolute;top:0;left:0;background:#304062}
-.tabs a:after{transform:scaleX(0);transform-origin:left;transition:transform .5s;background:linear-gradient(90deg,#1a69ea,#4dbfff)}
-.tabs a[aria-current]:after{transform:scaleX(1)}
+.tabs{--gap:2.35vw;--rail:0%;gap:var(--gap)}
+.tabs a{flex:1;min-width:0;display:flex;align-items:center;gap:1.15em;position:relative;padding:18px 0 5px;color:#8da2c6;transition:color .24s}
+.tabs a:before,.tabs:after{content:'';height:2px;width:100%;position:absolute;top:var(--rail);left:0;background:#304062}
+.tabs:after{
+  width:calc((100% + var(--gap)) / var(--count) - var(--gap));
+  transform:translateX(calc(var(--selected) * (100% + var(--gap))));
+  transition:transform .48s cubic-bezier(.19,.79,.25,1);
+  background:linear-gradient(90deg,#1a69ff,#66eaff);
+  box-shadow:0 0 14px #2194ff9c;
+  pointer-events:none;
+}
+.tabs a strong{transition:transform .35s;transform-origin:left}
+.tabs a[aria-current] strong{transform:translateY(-2px) scale(1.04)}
 .tabs a:hover,.tabs a[aria-current]{color:#f9fbff}
 .tabs a[aria-current] span{color:#55baff}
 .tabs a span{font:500 .83rem var(--mono)}
@@ -93,6 +116,11 @@ p{line-height:1.62;letter-spacing:-.018em;font-size:clamp(1rem,1.24vw,1.45rem)}
 
 /* Hinged notebook and the five live product views */
 .computer{opacity:0;display:grid;place-items:center}
+.computer:before{
+  content:'';position:absolute;inset:-14%;pointer-events:none;
+  background:radial-gradient(ellipse,#1c6cff66 0%,#0a69ff44 43%,transparent 71%);
+  opacity:calc(1 - var(--retreat,0));transition:opacity .2s;
+}
 .notebook{width:106%;aspect-ratio:1.55;position:relative;perspective:235vw;container-type:inline-size;font-size:1vw}
 .lid{position:absolute;inset:0 7.7% 9%;padding:1.27% 1.27% 1.66%;border-radius:3.4cqw 3.4cqw .8cqw .8cqw;background:#04070c;box-shadow:0 -1px 0 1px #9ebce8,0 0 0 3px #425578,0 20px 40px #0009;transform-origin:50% 100%;overflow:hidden;backface-visibility:hidden}
 .screen{position:relative;width:100%;height:100%;border-radius:2.1cqw 2.1cqw 0 0;overflow:hidden;background:radial-gradient(ellipse at 70% 80%,#0a1f49 0,transparent 74%),#071429;font-family:var(--mono);color:#eafdff}
@@ -103,7 +131,14 @@ p{line-height:1.62;letter-spacing:-.018em;font-size:clamp(1rem,1.24vw,1.45rem)}
 .windowbar div svg{width:3cqw;height:3cqw;color:#64bbff}
 .windowbar span{justify-self:end;gap:.9cqw}
 .windowbar i{height:1.1cqw;width:1.1cqw;background:#7192c1;border-radius:50%}
-.workspace{height:85%;animation:screenIn .51s cubic-bezier(.17,.8,.24,1) both}
+.workspace{position:relative;height:85%}
+.running .workspace{animation:screenIn .48s cubic-bezier(.17,.8,.24,1) both}
+.running .workspace:after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 28%,#78cdff26 49%,transparent 68%);
+  animation:screenLight .78s cubic-bezier(.24,.68,.37,1) both;
+}
+@keyframes screenLight{from{transform:translateX(-82%)}to{transform:translateX(82%)}}
 .workspace>svg{height:100%;width:100%;font-family:var(--mono);font-size:16px}
 @keyframes screenIn{from{opacity:.2;transform:scale(.91)}}
 .boot{position:absolute;inset:0;background:#061027;display:grid;place-items:center}
@@ -251,10 +286,10 @@ footer small{display:block;padding-bottom:2.5rem;color:#daedff}
  .pager{justify-content:space-between}
  .description h2{font-size:min(10.3vw,5.3dvh);margin:.24em 0 .32em}
  .serviceLink{margin-top:1em;font-size:.92rem}
- .tabs{gap:3vw;bottom:2.7%}
+ .tabs{--gap:3vw;--rail:50%;bottom:2.7%}
  .tabs a{height:44px;padding:0}
  .tabs a span,.tabs strong{display:none}
- .tabs a:after,.tabs a:before{height:3px;top:50%}
+ .tabs:after,.tabs a:before{height:3px}
  .arrows a{width:42px;height:42px}
 }
 @media(max-height:750px) and (orientation:portrait){
@@ -295,13 +330,14 @@ footer small{display:block;padding-bottom:2.5rem;color:#daedff}
  .primary,.serviceLink{font-size:.85rem;margin-top:.85em}
  .primary{padding:.78em 1.2em}
  .arrows a{width:34px;height:34px}
- .tabs{bottom:1%}
+ .tabs{--rail:50%;bottom:1%}
  .tabs a{height:30px;padding:0}
- .tabs a:before,.tabs a:after{top:50%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro{display:none}}
 html:has(.reduced){scroll-behavior:auto}
 .reduced *{animation:none!important;transition:none!important}
+.reduced .workspace:after{display:none}
+.reduced .tabs:after{transition:none}
 .reduced .intro,.reduced .turn{display:none}
 .reduced .trend,.reduced .trace,.reduced .flowLine{stroke-dashoffset:0}
 

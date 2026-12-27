@@ -63,17 +63,19 @@ function Story({reduced,toggle}){
           <p>Teman Canggih builds custom software, connects your systems and helps protect your data.</p>
           <a className="primary" href="#expertise">Explore services <ArrowDown/></a>
         </div>
-        <div className="expertise" aria-label="Services">
+        <div className="expertise" role="region" aria-label="Services">
           <div className="pager">
-            <div className="eyebrow"><span className="slashes" aria-hidden="true"/>Services <span className="number">{pad(index+1)} <span>/ 05</span></span></div>
+            <div className="eyebrow"><span className="slashes" aria-hidden="true"/>Services <span className="number"><b key={practice.id}>{pad(index+1)}</b> <span>/ {pad(practices.length)}</span></span></div>
             <div className="arrows">
               <a href={'#'+prev.id} aria-label={'Previous service, '+prev.title}><ArrowLeft/></a>
               <a href={'#'+next.id} aria-label={'Next service, '+next.title}><ArrowRight/></a>
             </div>
           </div>
-          <div className="description" key={practice.id} aria-live="polite">
-            <h2>{first}<br/><em>{second}</em></h2>
-            <p>{practice.body}</p>
+          <div className="serviceFocus" aria-live="polite" aria-atomic="true">
+            <div className="description" key={practice.id}>
+              <h2>{first}<br/><em>{second}</em></h2>
+              <p>{practice.body}</p>
+            </div>
           </div>
           <a className="serviceLink" href={whatsapp+'?text='+encodeURIComponent('Hi Teman Canggih, I’d like to discuss '+practice.title+'.')} target="_blank" rel="noopener noreferrer">Discuss this service <ArrowUpRight/></a>
         </div>
@@ -81,7 +83,7 @@ function Story({reduced,toggle}){
           <a className="hint" href="#expertise"><ArrowDown/> Scroll to explore</a>
           <button className="motion" onClick={toggle} aria-label={reduced?'Enable motion':'Reduce motion'} title={reduced?'Enable motion':'Reduce motion'}>{reduced?<Play/>:<Pause/>}</button>
         </div>
-        <nav className="tabs" aria-label="Choose a service">
+        <nav className="tabs" aria-label="Choose a service" style={{'--selected':index,'--count':practices.length}}>
           {practices.map(({id,title,label},i)=><a key={id} aria-label={title} aria-current={index===i?'step':undefined} href={'#'+id}><span>{pad(i+1)}</span><strong>{label}</strong></a>)}
         </nav>
       </div>
