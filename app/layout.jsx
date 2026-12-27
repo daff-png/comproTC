@@ -1,19 +1,15 @@
-import '@fontsource/poppins/400.css';
-import '@fontsource/poppins/500.css';
-import '@fontsource/poppins/600.css';
-import '@fontsource/poppins/700.css';
+import '@fontsource/poppins/latin-400.css';
+import '@fontsource/poppins/latin-500.css';
+import '@fontsource/poppins/latin-600.css';
+import '@fontsource/poppins/latin-700.css';
 import './globals.css';
 
-export const metadata = {
-  title: 'Teman Canggih — Think Beyond. Build Better.',
-  description: 'Teman Canggih is an independent multidisciplinary team creating technology and business solutions with purpose.',
-  openGraph: {
-    title: 'Teman Canggih — Think Beyond. Build Better.',
-    description: 'Technology & Business Solutions',
-    type: 'website',
-  },
-};
+const title='Teman Canggih — IT Consulting & Software Development';
+const description='Teman Canggih builds custom software, integrates applications and reviews cybersecurity risks. Think Beyond. Build Better.';
 
-export default function RootLayout({ children }) {
-  return <html lang="en" suppressHydrationWarning><body>{children}</body></html>;
+export const metadata = {title,description,openGraph:{title,description,type:'website'}};
+
+export default function RootLayout({children}) {
+  return <html lang="en"><body>{children}</body></html>;
 }
+
