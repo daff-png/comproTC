@@ -8,8 +8,11 @@
 .bezel,.shellBack,.rim,.deck,.nose,.edge,.deckShade{position:absolute}
 .bezel,.shellBack{
   inset:0;border-radius:3.05cqw 3.05cqw 1.28cqw 1.28cqw;
-  backface-visibility:hidden;-webkit-backface-visibility:hidden;
 }
+/* Remove the entire hidden subtree, including the animated boot and demos.
+   The browser must never composite a reversed screen over the metal cover. */
+.lid:not([data-face="front"])>.bezel,
+.lid:not([data-face="back"])>.shellBack{display:none}
 .bezel{
   background:#040810;padding:2.32cqw 1.97cqw 3.28cqw;
   box-shadow:inset 0 0 0 .28cqw #deeaff,inset 0 0 0 .5cqw #506077;

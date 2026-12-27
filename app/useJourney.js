@@ -10,6 +10,21 @@ function poseAt(p){
   return poses[from].map((value,i)=>value+(poses[from+1][i]-value)*t);
 }
 
+// Bring the camera into hinge coordinates by undoing the chassis transform.
+// Units match notebook.css (cqw). A viewer between the two planes sees only
+// the metal edge. Explicit culling keeps animated screen layers off the back.
+function lidFace(yaw,pitch,roll,rise,hinge){
+  const rad=Math.PI/180;
+  const y=yaw*rad, x=pitch*rad, z=roll*rad, a=hinge*rad;
+  const perspective=260;
+  const height=rise*Math.cos(z);
+  const cameraY=.55-height*Math.cos(x)-perspective*Math.sin(x);
+  const cameraZ=30-rise*Math.sin(z)*Math.sin(y)
+    +(perspective*Math.cos(x)-height*Math.sin(x))*Math.cos(y);
+  const depth=cameraZ*Math.cos(a)-cameraY*Math.sin(a);
+  return depth>0?'front':depth< -1.55?'back':'edge';
+}
+
 export function useJourney(root, setIndex, reduced){
   useEffect(()=>{
     const host=root.current;
@@ -25,11 +40,15 @@ export function useJourney(root, setIndex, reduced){
     let retreat=0,releaseTimer=0;
     let yaw=0,pitch=0,open=0;
     function aim(t){
-      const drift=reduced?0:Math.sin(.82*t)*2.4+px*9;
-      const turn=yaw+drift*open;
-      const elevation=pitch+(reduced?0:open*(py*4+Math.cos(.7*t)*.72));
-      const rise=3+19*open;
-      machine.style.transform='translateY('+rise+'cqw) rotateZ('+(turn*.052)+'deg) rotateX('+(-elevation)+'deg) rotateY('+turn+'deg) translateZ(-30cqw)';
+      // Keep the edge-on crossover stable even when the user pauses there.
+      const drift=reduced?0:ease(.48,1,open);
+      const turn=yaw+drift*(Math.sin(.82*t)*2.4+px*9);
+      const elevation=pitch+drift*(py*4+Math.cos(.7*t)*.72);
+      const rise=3+19*open, roll=turn*.052, hinge=-89+100*open;
+      const face=open===1?'front':lidFace(turn,elevation,roll,rise,hinge);
+      if(screen.dataset.face!==face)screen.dataset.face=face;
+      machine.style.transform='translateY('+rise+'cqw) rotateZ('+roll+'deg) rotateX('+(-elevation)+'deg) rotateY('+turn+'deg) translateZ(-30cqw)';
+      screen.style.transform='rotateX('+hinge+'deg)';
       glass.style.transform='translateX('+(turn*1.14)+'%)';
     }
     function setRetreat(value){
@@ -85,10 +104,9 @@ export function useJourney(root, setIndex, reduced){
       turn.style.visibility=frame===0?'hidden':'visible';
       const process=ease(.15,.8,progress);
       emblem.style.transform='translate3d(0,'+(process*6)+'%,0) scale('+(1-process*.55)+')';
-      emblem.style.opacity=1-ease(.37,.63,progress);
-      laptop.style.opacity=ease(.33,.55,progress);
+      emblem.style.opacity=1-ease(.27,.43,progress);
+      laptop.style.opacity=ease(.32,.46,progress);
       laptop.style.transform='scale('+(.71+.29*ease(.46,1.1,progress))+')';
-      screen.style.transform='rotateX('+(-89+100*open)+'deg)';
       boot.style.opacity=1-ease(.71,1,progress);
       if(reduced)flow?.draw(0,0,0,0);
     }

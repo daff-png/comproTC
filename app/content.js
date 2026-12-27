@@ -50,8 +50,8 @@ export const practices = [
   },
 ];
 export const people = [
-  ['Muhammad Syafiq','CEO & Founder'],
-  ['Nathan Chandra','Co-Founder, COO & Project Manager'],
+  ['Muhammad Syafiq','Chief Executive Officer'],
+  ['Nathan Chandra','Chief Operating Officer'],
   ['Rizq S Valeant','Chief Technology Officer'],
 ];
 
