@@ -1,5 +1,6 @@
 import {useEffect} from 'react';
 import {clamp,ease,end,indexAt,departure,stop,interval} from './motion';
+import frames from './tc-turn.webp';
 
 // Camera poses at each service stop, in degrees. The rig turns around the
 // center of the keyboard and the display pivots around its own hinge.
@@ -27,6 +28,7 @@ function lidFace(yaw,pitch,roll,rise,hinge){
 
 export function useJourney(root, setIndex, reduced){
   useEffect(()=>{
+    if(reduced===null)return;
     const host=root.current;
     const get=s=>host.querySelector(s);
     const stage=get('.stage'), hero=get('.hero'), story=get('.expertise');
@@ -39,6 +41,19 @@ export function useJourney(root, setIndex, reduced){
     let flow,px=0,py=0,targetX=0,targetY=0,p=0,lastPaint=-1000;
     let retreat=0,releaseTimer=0;
     let yaw=0,pitch=0,open=0;
+    // Keep the still logo visible until the full rotation is available.
+    let framesReady=false;
+    if(!reduced){
+      const sprite=new Image();
+      sprite.fetchPriority='low';
+      sprite.src=frames.src;
+      sprite.decode().then(()=>{
+        if(dead)return;
+        turn.style.backgroundImage='url("'+frames.src+'")';
+        framesReady=true;
+        position();
+      }).catch(()=>{ /* The static mark also works during the transition. */ });
+    }
     function aim(t){
       // Keep the edge-on crossover stable even when the user pauses there.
       const drift=reduced?0:ease(.48,1,open);
@@ -98,7 +113,7 @@ export function useJourney(root, setIndex, reduced){
         host.classList.toggle('running',shown);
       }
       if(progress>1.1&&previous>1.1)return;
-      const frame=Math.round(ease(.02,.78,progress)*29);
+      const frame=framesReady?Math.round(ease(.02,.78,progress)*29):0;
       turn.style.backgroundPosition=(frame%6*20)+'% '+(Math.floor(frame/6)*25)+'%';
       full.style.opacity=frame===0?1:0;
       turn.style.visibility=frame===0?'hidden':'visible';

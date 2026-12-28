@@ -2,7 +2,7 @@
 :root{--night:#040c1c;--ink:#071935;--blue:#1366d7;--accent:#3286ff;--muted:#b0c1db;--rule:#ffffff30;--inset:6vw;--nav:clamp(76px,10.9vh,104px);--width:min(calc(100vw - 2 * var(--inset)),1670px);--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--view:100vh;--unit:1vh}
 @supports(height:100svh){:root{--unit:1svh;--view:100dvh}}
 html{scroll-behavior:smooth;scrollbar-gutter:stable}
-html,body{background:var(--night);color:#f7faff;margin:0;font-family:Poppins,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{background:var(--night);color:#f7faff;margin:0;-webkit-font-smoothing:antialiased}
 body{overflow-x:clip}
 button,a{font:inherit;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button{background:none;border:0;cursor:pointer;padding:0}
@@ -42,7 +42,11 @@ canvas{width:100%;height:100%;z-index:-1;mask-image:linear-gradient(95deg,transp
 .emblem,.orbit,.still,.turn,.computer{inset:0;width:100%;height:100%}
 .orbit{animation:float 7s ease-in-out infinite}
 @keyframes float{0%,100%{translate:0 -1.2%}50%{translate:0 1.2%}}
-.turn{background:url(./tc-turn.webp) no-repeat 0 0 / 600% 500%;visibility:hidden}
+.turn{background:no-repeat 0 0 / 600% 500%;visibility:hidden}
+.still{display:grid;place-items:center}
+.still img{width:100%;height:100%}
+.still img[hidden],.still img:not([hidden])+.fallbackMark{display:none}
+.fallbackMark{width:82%}
 .emblem{filter:drop-shadow(0 16px 36px #041b5b66)}
 .hero,.expertise{position:absolute;top:50%;translate:0 -50%;width:54%;z-index:2}
 .hero,.expertise{transition:opacity .26s,transform .42s cubic-bezier(.14,.86,.23,1),visibility .26s}
@@ -54,7 +58,7 @@ canvas{width:100%;height:100%;z-index:-1;mask-image:linear-gradient(95deg,transp
 .eyebrow{color:#9fcaff;gap:.92em;font-weight:500}
 .slashes{display:block;width:1.5em;height:.95em;background:repeating-linear-gradient(90deg,#438ffc 0 21%,transparent 21% 37%);transform:skewX(-29deg);margin-left:3px}
 h1,h2{font-weight:600;line-height:1.03;letter-spacing:-.077em}
-.motto{display:block;font-size:min(6.6vw,13vh,127px);margin:.29em 0 .3em}
+h1{font-size:min(7.45vw,14vh,140px);letter-spacing:-.065em;margin:.25em 0 .29em}
 h1 em{padding-right:.09em;color:#498eff;background:linear-gradient(100deg,#317afc 5%,#559bff 58%,#80d7ff);background-clip:text;-webkit-text-fill-color:transparent}
 p{line-height:1.62;letter-spacing:-.018em;font-size:clamp(1rem,1.24vw,1.45rem)}
 .hero p{max-width:min(94%,42ch);color:#bacbe6}
@@ -221,8 +225,10 @@ p{line-height:1.62;letter-spacing:-.018em;font-size:clamp(1rem,1.24vw,1.45rem)}
 .blueMark path:nth-child(1){transform:translateX(calc(-27px * var(--split,0)))}
 .blueMark path:nth-child(2){transform:translateX(calc(27px * var(--split,0)))}
 .process{margin-top:6vw;padding-top:3.5vw;border-top:1px solid #bdcde0;grid-template-columns:1fr 1fr;align-items:start}
-.process span{font-size:clamp(1.35rem,2vw,2.6rem);letter-spacing:-.04em;font-weight:600}
+.process h3{margin:0;font-size:clamp(1.35rem,2vw,2.6rem);letter-spacing:-.04em;font-weight:600}
 .process p{margin-top:.7em;font-size:clamp(.96rem,1.11vw,1.3rem)}
+.process a{color:#0b53ac;text-decoration:underline;text-decoration-color:#9cbae1;text-underline-offset:.18em}
+.process a:hover{text-decoration-color:currentColor}
 .team{background:#061129;color:#fff;padding:clamp(102px,8vw,170px) 0}
 .team .wrap{grid-template-columns:1fr 1fr;gap:7vw}
 .portrait img{width:100%;height:auto;border-radius:3px}
@@ -292,7 +298,7 @@ footer small{display:block;padding-bottom:2.5rem;color:#daedff}
  .art{left:50%;top:29.5%;width:min(90%,42dvh)}
  .computer{width:114%;left:-7%;scale:.92}
  .hero,.expertise{width:100%;top:52%;translate:0 0}
- .motto{font-size:min(11.45vw,6.5dvh);margin:.27em 0 .36em}
+ h1{font-size:min(14.5vw,7.4dvh);margin:.2em 0 .32em}
  .eyebrow,.number{font-size:clamp(.68rem,2.8vw,.9rem);letter-spacing:.07em}
  .hero p{max-width:100%;font-size:clamp(.94rem,1.97dvh,1.25rem);line-height:1.52}
  .primary{margin-top:1.55em;gap:1.4em;padding:.96em 1.34em}
@@ -341,7 +347,7 @@ footer small{display:block;padding-bottom:2.5rem;color:#daedff}
  :root{--nav:56px;--inset:4vw}
  .hero,.expertise{top:51%}
  .hero p{font-size:clamp(.8rem,1.65vw,.96rem);line-height:1.35}
- .motto{font-size:min(6vw,11vh);margin:.19em 0}
+ h1{font-size:min(7.5vw,11vh);margin:.19em 0}
  .description h2{font-size:min(5vw,9vh);margin:.2em 0}
  .scope{font-size:clamp(.78rem,1.75vw,1rem);gap:1.1vh}
  .eyebrow,.number{font-size:.66rem}
@@ -375,12 +381,15 @@ html:has(.reduced){scroll-behavior:auto}
 
 /* Keep the service catalogue usable without the scroll controller. */
 @media (scripting:none){
- .intro,.art,.heroBottom,.pager,.serviceLink,.tabs,.toggle,.anchor,.stage canvas{display:none}
- .story,.stage{height:auto;position:relative}
- .stageInner{padding:calc(var(--nav) + 3rem) 0 4rem}
+ header{background:var(--night);border-color:var(--rule)}
+ .intro,.art,.aura,.heroBottom,.pager,.serviceLink,.tabs,.toggle,.stage canvas{display:none}
+ .story{display:flex;flex-direction:column;width:var(--width);margin-inline:auto;height:auto;padding:calc(var(--nav) + 3rem) 0 4rem}
+ .stage,.stageInner,.expertise,.serviceFocus{display:contents}
  .hero,.expertise{position:static;width:100%;translate:none;opacity:1;visibility:visible;transform:none}
+ /* Pair each scroll target with its content in the static layout. */
+ .anchor{position:static;order:calc(2 * var(--order) + 1);scroll-margin-top:var(--nav)}
  .description[hidden]{display:block}
- .description{margin-top:3rem}
+ .description{order:calc(2 * var(--order) + 2);margin-top:3rem}
  .description h2{font-size:clamp(2rem,5vw,4rem)}
  .hero .primary{display:none}
 }

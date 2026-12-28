@@ -4,8 +4,8 @@ import team from './team.webp';
 
 const name='Teman Canggih';
 const url='https://temancanggih.id/';
-const title='Teman Canggih | IT Consulting & Software Development';
-const description='Teman Canggih develops web and mobile apps, integrates business systems and reviews cybersecurity risks. Explore our five services and meet our team.';
+const title=name+' | IT Consulting & Software Development';
+const description='Teman Canggih builds web and mobile apps, connects systems through APIs and reviews cybersecurity risks. Explore our IT services and talk to the team.';
 const image=new URL(team.src,url).href;
 
 export const metadata={
@@ -16,20 +16,26 @@ export const metadata={
     type:'website',url,siteName:name,title,description,
     images:[{url:image,width:team.width,height:team.height,alt:'The Teman Canggih team'}],
   },
-  twitter:{card:'summary_large_image',title,description,images:[image]},
+  twitter:{card:'summary_large_image',title,description,images:[{url:image,alt:'The Teman Canggih team'}]},
 };
 
+const websiteId=url+'#website';
 const organizationId=url+'#organization';
 const graph={
   '@context':'https://schema.org',
   '@graph':[
     {
-      '@type':'WebSite','@id':url+'#website',name,url,
+      '@type':'WebSite','@id':websiteId,name,url,
       alternateName:'temancanggih.id',inLanguage:'en',
       publisher:{'@id':organizationId},
     },
     {
-      '@type':'Organization','@id':organizationId,name,url,description,
+      '@type':'WebPage','@id':url+'#webpage',url,name:title,description,
+      inLanguage:'en',isPartOf:{'@id':websiteId},mainEntity:{'@id':organizationId},
+    },
+    {
+      '@type':'Organization','@id':organizationId,name,alternateName:'TC',url,
+      description:'Teman Canggih is an IT consulting and software development team that helps businesses build digital products and improve how their systems work together.',
       logo:{'@type':'ImageObject',url:url+'icon.svg',width:512,height:512},
       image,sameAs:[instagram],slogan:'Think Beyond. Build Better.',
       hasOfferCatalog:{
